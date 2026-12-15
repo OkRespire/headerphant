@@ -12,7 +12,7 @@ If you're a beginner you **WILL** make mistakes, write code with memory issues a
 
 This is a living repository, if there are any headers you think should be added please let me know! Feel free to make a PR if you think any API is incomplete or should be extended, or if you have an idea for a brand new header / API.
 
-You might notice there is a minesweeper-style game called `potholez` under the `games/` directory. To encourage you to complete the exercises, if you implement the utilities correctly, this will compile to a playable terminal based game!
+You might notice there is a minesweeper-style game called `potholez` under the `game/` directory. To encourage you to complete the exercises, if you implement the utilities correctly, this will compile to a playable terminal based game!
 
 ## Ubuntu / WSL setup
 
@@ -23,7 +23,7 @@ sudo apt update
 sudo apt install git build-essential valgrind
 ```
 
-On GitHub, click **Code** and copy the HTTPS URL. Replace `REPO_URL` below with it:
+Clone the repository:
 
 ```sh
 git clone https://github.com/hoff-dot-world/headerphant
