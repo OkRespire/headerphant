@@ -14,38 +14,6 @@ This is a living repository, if there are any headers you think should be added 
 
 You might notice there is a minesweeper-style game called `potholez` under the `game/` directory. To encourage you to complete the exercises, if you implement the utilities correctly, this will compile to a playable terminal based game!
 
-## Ubuntu / WSL setup
-
-On Ubuntu 24.04 or 26.04 LTS, install Git, GCC, Make and Valgrind:
-
-```sh
-sudo apt update
-sudo apt install git build-essential valgrind
-```
-
-Clone the repository:
-
-```sh
-git clone https://github.com/hoff-dot-world/headerphant
-cd headerphant
-```
-
-Once you've implemented `arena.h`, run `./test.sh arena` from the repository root.
-
-For the optional [benchmarks](perfo/README.md), also install Python and Go:
-
-```sh
-sudo apt install python3 golang-go
-```
-
-On 64-bit Ubuntu 26.04, run `make bench` for all languages. Ubuntu 24.04 ships
-G++ 13, but the C++ `stringz` benchmark needs G++ 15 or newer. To compare C,
-Go and Python on 24.04, run:
-
-```sh
-make bench BENCH_ARGS="--language go --language python"
-```
-
 ## How to start
 You can start with any header file in the repository. In fact, you might notice as you go along that the utilities are not necessarily mutually exclusive - some of the simpler ones can be used to build the more complex ones.
 
@@ -95,6 +63,38 @@ A complete implementation is around 2200 LOC.
 I have already defined `enums` that represent the errors you might want to report through the API. The ones that are predefined are required since they are checked in the unit tests, but feel free to *extend* the errors if you want to report more state.
 
 You will also note above every `typedef` for the data structure there is `@req` which describes the **required** `struct` members. They are required because they are checked in the unit tests. I **expect you to add more members** since you will often need to do internal bookkeeping beyond these fields, so don't treat the `@req` member list as "this is what my structure should contain no more no less" gospel.
+
+## Ubuntu / WSL setup
+
+On Ubuntu 24.04 or 26.04 LTS, install Git, GCC, Make and Valgrind:
+
+```sh
+sudo apt update
+sudo apt install git build-essential valgrind
+```
+
+Clone the repository:
+
+```sh
+git clone https://github.com/hoff-dot-world/headerphant
+cd headerphant
+```
+
+Once you've implemented `arena.h`, run `./test.sh arena` from the repository root.
+
+For the optional [benchmarks](perfo/README.md), also install Python and Go:
+
+```sh
+sudo apt install python3 golang-go
+```
+
+On 64-bit Ubuntu 26.04, run `make bench` for all languages. Ubuntu 24.04 ships
+G++ 13, but the C++ `stringz` benchmark needs G++ 15 or newer. To compare C,
+Go and Python on 24.04, run:
+
+```sh
+make bench BENCH_ARGS="--language go --language python"
+```
 
 ## Tests and Benchmarks
 Each header file has a set of unit tests which will check to make sure it works properly. I would also run your implementation through `valgrind` (the `test.sh` already does this) to make sure you have no memory errors.
