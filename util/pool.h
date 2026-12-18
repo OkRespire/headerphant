@@ -46,7 +46,6 @@ typedef enum {
 typedef struct pool_s {
   pool_err_e err;
   size_t n;
-  size_t chunk_size;
   size_t stride;
   size_t next_chunk;
 
@@ -73,17 +72,16 @@ static inline void pool_pinit(pool_t *const pool, const size_t n,
   }
   pool->n = n;
 
-  pool->chunk_size = chunk;
   pool->next_chunk = 0;
 
   size_t alignment = alignof(max_align_t);
 
-  if (pool->chunk_size > SIZE_MAX - (alignment - 1)) {
+  if (chunk > SIZE_MAX - (alignment - 1)) {
     pool->err = POOL_ERR_IVARG;
     return;
   }
 
-  pool->stride = ((pool->chunk_size + alignment - 1) / alignment) * alignment;
+  pool->stride = ((chunk + alignment - 1) / alignment) * alignment;
 
   if (pool->stride > SIZE_MAX / pool->n) {
     pool->err = POOL_ERR_IVARG;
