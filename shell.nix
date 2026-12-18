@@ -3,13 +3,14 @@
 }:
 
 pkgs.mkShell {
-
-  buildInputs = with pkgs; [
+  packages = with pkgs; [
     gcc
+    python3
+    cmake
+    clang
     llvmPackages_latest.lldb
-    llvmPackages_latest.libllvm
-    llvmPackages_latest.libcxx
-    llvmPackages_latest.clang
+    go
+    gdb
     valgrind
   ];
 }
